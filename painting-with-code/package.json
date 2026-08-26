@@ -1,0 +1,13 @@
+{
+  "name": "painting-with-code",
+  "version": "1.0.0",
+  "description": "Model writes p5.brush sketches; headless Chromium renders; pairwise judge scores against a hand-rated pool",
+  "scripts": {
+    "render": "node render/render.js"
+  },
+  "dependencies": {
+    "p5": "^2.3.2",
+    "p5.brush": "^2.2.2",
+    "playwright-core": "^1.62.1"
+  }
+}
