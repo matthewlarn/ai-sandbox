@@ -9,9 +9,30 @@
 
 const fs = require("fs");
 const path = require("path");
-const { chromium } = require("playwright-core");
 
-const EXECUTABLE = "/opt/pw-browsers/chromium";
+// Prefer the full playwright package (brings its own Chromium via
+// `npx playwright install chromium`); fall back to playwright-core plus an
+// explicit binary — CHROMIUM_PATH env var, or this repo's container path.
+let chromium, hasBundledBrowser;
+try {
+  ({ chromium } = require("playwright"));
+  hasBundledBrowser = true;
+} catch {
+  ({ chromium } = require("playwright-core"));
+  hasBundledBrowser = false;
+}
+
+function resolveExecutable() {
+  if (process.env.CHROMIUM_PATH) return process.env.CHROMIUM_PATH;
+  if (hasBundledBrowser) return undefined; // playwright resolves its own
+  const containerPath = "/opt/pw-browsers/chromium";
+  if (fs.existsSync(containerPath)) return containerPath;
+  console.error(
+    "No Chromium found. Either `npm install playwright && npx playwright install chromium`,\n" +
+      "or set CHROMIUM_PATH to a Chrome/Chromium binary."
+  );
+  process.exit(2);
+}
 
 async function main() {
   const [sketchPath, outPath] = process.argv.slice(2);
@@ -36,8 +57,9 @@ async function main() {
   const tmpHtml = path.join(__dirname, `.harness-${process.pid}.html`);
   fs.writeFileSync(tmpHtml, harness);
 
+  const executablePath = resolveExecutable();
   const browser = await chromium.launch({
-    executablePath: EXECUTABLE,
+    ...(executablePath ? { executablePath } : {}),
     // WEBGL in headless needs GL; SwiftShader provides a software rasterizer.
     args: [
       "--no-sandbox",

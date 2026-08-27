@@ -28,14 +28,20 @@ sketches/              every rollout, by generation
 out/                   rendered PNGs
 ```
 
-## Run it
+## Run it locally
 
 ```
+cd painting-with-code
 npm install --legacy-peer-deps
+npm install playwright && npx playwright install chromium   # once, ~150MB
 node render/render.js sketches/gen3-b2.js out/painting.png
 ```
 
-Renders take 30s–2min under SwiftShader (software GL). Run them serially —
+Alternatively skip the playwright install and point at any Chrome/Chromium
+you already have: `CHROMIUM_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node render/render.js ...`
+
+Renders use SwiftShader (software GL) and take 30s–2min each in a container;
+on real hardware with a GPU they're much faster. Run them serially —
 parallel Chromiums starve the CPU and everything times out.
 
 ## The loop (as run here)
