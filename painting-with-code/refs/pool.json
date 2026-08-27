@@ -1,0 +1,14 @@
+{
+  "entries": [
+    { "file": "out/gen1-a.png", "sketch": "sketches/gen1-a.js", "prompt": "a peach hibiscus in watercolour", "tier": "okay", "source": "gen1", "notes": "best gen1 structure; too pale overall, throat under-pigmented" },
+    { "file": "out/gen1-b.png", "sketch": "sketches/gen1-b.js", "prompt": "a peach hibiscus in watercolour", "tier": "nope", "source": "gen1", "notes": "blobs never resolve into a flower; pistil a pink slug" },
+    { "file": "out/gen1-c.png", "sketch": "sketches/gen1-c.js", "prompt": "a peach hibiscus in watercolour", "tier": "nope", "source": "gen1", "notes": "throat starburst reads as orchid; rim ticks read as scratches" },
+    { "file": "out/gen1-d.png", "sketch": "sketches/gen1-d.js", "prompt": "a peach hibiscus in watercolour", "tier": "okay", "source": "gen1", "notes": "elegant composition, spray pollen lovely; filled-spline pistil too heavy" },
+    { "file": "out/gen2-a.png", "sketch": "sketches/gen2-a.js", "prompt": "a peach hibiscus in watercolour", "tier": "love", "source": "gen2", "notes": "pigment boost worked; throat reads, veins visible, leaf grounds it" },
+    { "file": "out/gen2-b.png", "sketch": "sketches/gen2-b.js", "prompt": "a peach hibiscus in watercolour", "tier": "love", "source": "gen2", "notes": "side view; spray-brush anther cluster is the technique discovery of the run" },
+    { "file": "out/gen2-c.png", "sketch": "sketches/gen2-c.js", "prompt": "a peach hibiscus in watercolour", "tier": "okay", "source": "gen2", "notes": "shadow half-petals muddied; veins spidery" },
+    { "file": "out/gen3-a.png", "sketch": "sketches/gen3-a.js", "prompt": "a peach hibiscus in watercolour", "tier": "okay", "source": "gen3", "notes": "ruffled petals thinned the pigment back out; bud disconnected — regression vs gen2-a" },
+    { "file": "out/gen3-b.png", "sketch": "sketches/gen3-b.js", "prompt": "a peach hibiscus in watercolour", "tier": "okay", "source": "gen3", "notes": "best pistil of the run (filament ticks + anther cloud) but stem floats detached" },
+    { "file": "out/gen3-b2.png", "sketch": "sketches/gen3-b2.js", "prompt": "a peach hibiscus in watercolour", "tier": "love", "source": "gen3 (hand edit)", "notes": "surgical code edit of gen3-b: stem meets flower base, leaves attach at nodes. Best of run" }
+  ]
+}
